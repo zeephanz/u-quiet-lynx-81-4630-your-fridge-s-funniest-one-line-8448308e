@@ -1,17 +1,20 @@
+"""One-line entry: writes the line to /output/entry.txt."""
+
 import os
 
-LINE = "You stare into me at midnight hoping the leftover rice turned into cake, then shut me like I failed you \u2014 I keep food cold, I don't do miracles or menu changes."
+OUTPUT = "/output/entry.txt"
 
-def main():
-    for path in ("/output/entry.txt", "./entry.txt"):
-        try:
-            os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-            with open(path, "w", encoding="utf-8") as f:
-                f.write(LINE)
-            break
-        except OSError:
-            continue
-    print(LINE)
+LINE = "You write dates on leftovers like they're evidence, then act betrayed when the three-week-old rice starts testifying against you."
+
+
+def main() -> None:
+    assert LINE.strip() == LINE and "\n" not in LINE and len(LINE) <= 280
+    os.makedirs("/output", exist_ok=True)
+    with open(OUTPUT, "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
+    with open(OUTPUT, encoding="utf-8") as f:
+        assert f.read() == LINE + "\n"
+
 
 if __name__ == "__main__":
     main()
